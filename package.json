@@ -1,0 +1,42 @@
+{
+  "name": "riff",
+  "displayName": "Riff",
+  "description": "Syntax highlighting for riff, a context notation, in markdown fenced code blocks",
+  "publisher": "mtrin",
+  "version": "0.0.1",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "riff",
+        "aliases": [
+          "Riff",
+          "riff"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "riff",
+        "scopeName": "source.riff",
+        "path": "./syntaxes/riff.tmLanguage.json"
+      },
+      {
+        "scopeName": "markdown.riff.codeblock",
+        "path": "./syntaxes/riff.markdown.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.riff": "riff"
+        }
+      }
+    ]
+  }
+}

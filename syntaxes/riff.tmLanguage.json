@@ -1,0 +1,109 @@
+{
+  "name": "Riff",
+  "scopeName": "source.riff",
+  "patterns": [
+    { "include": "#path" },
+    { "include": "#url" },
+    { "include": "#date" },
+    { "include": "#noun" },
+    { "include": "#predicate" },
+    { "include": "#negation" },
+    { "include": "#segment" },
+    { "include": "#head" },
+    { "include": "#args" }
+  ],
+  "repository": {
+    "path": {
+      "begin": "(\\.)?(?<![\\w-])(fsdir|fsfile)(\\[)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.accessor.riff" },
+        "2": { "name": "storage.type.riff" },
+        "3": { "name": "punctuation.section.brackets.begin.riff" }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.brackets.end.riff" }
+      },
+      "contentName": "string.unquoted.path.riff"
+    },
+    "url": {
+      "begin": "(\\.)?(?<![\\w-])(url)(\\[)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.accessor.riff" },
+        "2": { "name": "storage.type.riff" },
+        "3": { "name": "punctuation.section.brackets.begin.riff" }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.brackets.end.riff" }
+      },
+      "contentName": "string.unquoted.url.riff markup.underline.link.riff"
+    },
+    "date": {
+      "begin": "(\\.)?(?<![\\w-])(date)(\\[)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.accessor.riff" },
+        "2": { "name": "storage.type.riff" },
+        "3": { "name": "punctuation.section.brackets.begin.riff" }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.brackets.end.riff" }
+      },
+      "contentName": "constant.numeric.date.riff"
+    },
+    "noun": {
+      "comment": "Frozen vocab nouns used without an argument, e.g. fsdir.is[warm]",
+      "match": "(\\.)?(?<![\\w-])(fsdir|fsfile|url|date)(?![\\w-])",
+      "captures": {
+        "1": { "name": "punctuation.accessor.riff" },
+        "2": { "name": "storage.type.riff" }
+      }
+    },
+    "predicate": {
+      "match": "(\\.)?(?<![\\w-])(is|only|partOf)(?![\\w-])",
+      "captures": {
+        "1": { "name": "punctuation.accessor.riff" },
+        "2": { "name": "entity.name.function.riff" }
+      }
+    },
+    "negation": {
+      "match": "(\\.)?(?<![\\w-])(not)(?![\\w-])",
+      "captures": {
+        "1": { "name": "punctuation.accessor.riff" },
+        "2": { "name": "keyword.control.riff" }
+      }
+    },
+    "segment": {
+      "comment": "Structural fallback: any other chained word",
+      "match": "(\\.)([A-Za-z_][\\w-]*)",
+      "captures": {
+        "1": { "name": "punctuation.accessor.riff" },
+        "2": { "name": "variable.other.property.riff" }
+      }
+    },
+    "head": {
+      "comment": "Structural fallback: any other word that starts a chain",
+      "match": "(?<![.\\w-])([A-Za-z_][\\w-]*)",
+      "captures": {
+        "1": { "name": "entity.name.type.riff" }
+      }
+    },
+    "args": {
+      "comment": "[a,b,c] tag lists",
+      "begin": "\\[",
+      "beginCaptures": {
+        "0": { "name": "punctuation.section.brackets.begin.riff" }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.brackets.end.riff" }
+      },
+      "patterns": [
+        { "include": "#args" },
+        { "match": ",", "name": "punctuation.separator.comma.riff" },
+        { "match": "[^,\\[\\]\\s][^,\\[\\]]*", "name": "variable.other.constant.riff" }
+      ]
+    }
+  }
+}
